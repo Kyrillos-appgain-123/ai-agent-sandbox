@@ -1,4 +1,4 @@
-# AI Agent Sandbox
+# AI Agent Sandbox created by ai sara
 
 A minimal Node.js HTTP API for testing the Jira-to-pull-request workflow in CG-702. The baseline includes `add(a, b)` and a passing unit test. It runs without dependencies, a database, or any API keys.
 
