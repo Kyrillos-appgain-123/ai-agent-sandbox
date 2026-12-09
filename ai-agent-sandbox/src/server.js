@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { add } from './math.js';
+import { sum } from './math.js';
 
 function sendJson(response, statusCode, data) {
   response.writeHead(statusCode, { 'Content-Type': 'application/json' });
@@ -31,7 +31,7 @@ const server = createServer((request, response) => {
     return sendJson(response, 400, { error: 'Provide finite numbers for a and b.' });
   }
 
-  const result = add(a, b);
+  const result = sum(a, b);
   if (!Number.isFinite(result)) {
     return sendJson(response, 400, { error: 'The result is outside the supported range.' });
   }
