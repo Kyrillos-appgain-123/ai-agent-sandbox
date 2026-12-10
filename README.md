@@ -15,6 +15,36 @@ npm start
 | `http://127.0.0.1:3000/calculate?a=2&b=3` | `200` with `{"result":5}` |
 | `http://127.0.0.1:3000/calculate?a=2` | `400` with an error about the missing input |
 
+## API examples
+
+Start the server with `npm start`, then run these from another terminal.
+
+Health check:
+
+```sh
+curl http://127.0.0.1:3000/health
+```
+
+Response (`200`):
+
+```json
+{"status":"ok"}
+```
+
+Calculate `a + b`:
+
+```sh
+curl "http://127.0.0.1:3000/calculate?a=2&b=3"
+```
+
+Response (`200`):
+
+```json
+{"result":5}
+```
+
+If `a` or `b` is missing or not a number, `/calculate` returns `400` with `{"error":"Provide finite numbers for a and b."}`.
+
 ## Push to GitHub
 
 Create an empty private repo named `ai-agent-sandbox` and leave GitHub's README option unchecked. Extract the ZIP into a new local folder. Opening that folder should show `README.md`, `package.json`, `src`, `test`, and `.github` together.
