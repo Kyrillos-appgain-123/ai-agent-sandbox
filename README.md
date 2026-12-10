@@ -15,6 +15,21 @@ npm start
 | `http://127.0.0.1:3000/calculate?a=2&b=3` | `200` with `{"result":5}` |
 | `http://127.0.0.1:3000/calculate?a=2` | `400` with an error about the missing input |
 
+## Troubleshooting
+
+### Running `npm test`
+
+Run the tests from the `ai-agent-sandbox` folder, the one that contains `package.json`:
+
+```sh
+cd ai-agent-sandbox
+npm test
+```
+
+- If you run it from the wrong folder, npm fails with a missing `package.json` error (ENOENT). Change into the folder that contains `package.json` and try again.
+- The project has no dependencies, so you don't need `npm install` first.
+- If `npm test` still fails, run `node --version` to check your Node.js version. `node --test` needs a recent Node.js.
+
 ## Push to GitHub
 
 Create an empty private repo named `ai-agent-sandbox` and leave GitHub's README option unchecked. Extract the ZIP into a new local folder. Opening that folder should show `README.md`, `package.json`, `src`, `test`, and `.github` together.
